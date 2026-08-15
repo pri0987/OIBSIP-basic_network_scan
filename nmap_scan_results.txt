@@ -1,0 +1,206 @@
+============================================================
+                 NMAP SCAN RESULTS
+============================================================
+
+Project:
+Basic Network Scanning with Nmap
+
+Target IP:
+192.168.1.4
+
+Hostname:
+priyanshu-4114
+
+Nmap Version:
+7.99
+
+Operating System:
+Microsoft Windows 11
+
+============================================================
+1. BASIC SCAN
+============================================================
+
+Command:
+nmap 192.168.1.4
+
+Result:
+
+Host is up.
+
+Not shown: 996 closed TCP ports (reset)
+
+PORT      STATE   SERVICE
+135/tcp   open    msrpc
+139/tcp   open    netbios-ssn
+445/tcp   open    microsoft-ds
+3306/tcp  open    mysql
+
+Total Open Ports: 4
+
+============================================================
+2. SERVICE VERSION SCAN
+============================================================
+
+Command:
+nmap -sV 192.168.1.4
+
+Result:
+
+PORT      STATE   SERVICE       VERSION
+135/tcp   open    msrpc         Microsoft Windows RPC
+139/tcp   open    netbios-ssn    Microsoft Windows netbios-ssn
+445/tcp   open    microsoft-ds   Microsoft Windows SMB
+3306/tcp  open    mysql          MySQL (Unauthorized)
+
+Service Info:
+OS: Windows
+CPE: cpe:/o:microsoft:windows
+
+============================================================
+3. OS DETECTION SCAN
+============================================================
+
+Command:
+nmap -O 192.168.1.4
+
+Result:
+
+Device Type:
+General purpose
+
+Running:
+Microsoft Windows 11
+
+OS CPE:
+cpe:/o:microsoft:windows_11
+
+OS Details:
+Microsoft Windows 11 24H2 - 25H2
+
+Network Distance:
+0 hops
+
+============================================================
+4. OPEN PORT ANALYSIS
+============================================================
+
+PORT 135 - MSRPC
+------------------------------------------------------------
+Service:
+Microsoft Remote Procedure Call (RPC)
+
+Purpose:
+RPC allows Windows applications and services to communicate
+with each other and supports various Windows administrative
+and networking functions.
+
+Security Risk:
+If exposed to untrusted networks, RPC services can increase
+the attack surface of a Windows system.
+
+Recommendation:
+Keep Windows updated, use Windows Firewall, and restrict
+RPC access to trusted networks.
+
+------------------------------------------------------------
+
+PORT 139 - NETBIOS-SSN
+------------------------------------------------------------
+Service:
+Microsoft Windows NetBIOS Session Service
+
+Purpose:
+NetBIOS Session Service supports Windows network communication
+and can be used for file and printer sharing.
+
+Security Risk:
+An exposed NetBIOS service may reveal system or network
+information and can increase the risk associated with
+misconfigured file-sharing services.
+
+Recommendation:
+Disable NetBIOS if it is not required and restrict access
+to trusted devices and networks.
+
+------------------------------------------------------------
+
+PORT 445 - MICROSOFT-DS / SMB
+------------------------------------------------------------
+Service:
+Microsoft Windows SMB (Server Message Block)
+
+Purpose:
+SMB is used for Windows file and printer sharing and other
+network communication.
+
+Security Risk:
+SMB has historically been targeted by malware and attackers.
+Vulnerable or incorrectly configured SMB services can create
+significant security risks.
+
+Recommendation:
+Keep Windows updated, disable SMBv1 if not required, use
+firewall rules, and restrict SMB access to trusted networks.
+
+------------------------------------------------------------
+
+PORT 3306 - MYSQL
+------------------------------------------------------------
+Service:
+MySQL
+
+Purpose:
+Port 3306 is commonly used by MySQL database servers for
+database connections.
+
+Security Risk:
+If accessible from untrusted systems, attackers may attempt
+unauthorized authentication or exploit vulnerabilities in
+the database software.
+
+Recommendation:
+Restrict MySQL access to trusted hosts, use strong passwords,
+keep MySQL updated, and avoid exposing port 3306 directly
+to the Internet.
+
+============================================================
+5. OVERALL SECURITY OBSERVATION
+============================================================
+
+Four TCP ports were found open:
+
+135/tcp  - MSRPC
+139/tcp  - NetBIOS-SSN
+445/tcp  - Microsoft-DS / SMB
+3306/tcp - MySQL
+
+The open ports indicate that Windows networking services and
+a MySQL database service are accessible on the local machine.
+
+Because this scan was performed on a local machine, the
+results are intended for educational and security-assessment
+purposes.
+
+Unnecessary services should be disabled, and required services
+should be protected using Windows Firewall, strong
+authentication, regular security updates, and appropriate
+network restrictions.
+
+============================================================
+6. ETHICAL USE
+============================================================
+
+Nmap should only be used on systems that you own or have
+explicit permission to scan.
+
+Unauthorized scanning of external, production, or third-party
+systems may violate organizational policies and applicable
+laws.
+
+This scan was performed against a local machine for educational
+purposes.
+
+============================================================
+SCAN COMPLETED
+============================================================
